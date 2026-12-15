@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032800-281E-SumDividesSquaredDivisorSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0377c4823af2c9ce45acb490550634d39e300cb3b230171eb7235a331497d45a",
+      "source": {
+        "revision": "dff9f60f10e6a8d8841069475239c7ffcb0da5e4",
+        "path": "README.md",
+        "sha256": "4389fb93423587d452dee9c8954d6060a3575365aa370ed1a51aea1873972b58",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 4, page 17, Conjecture 4.10(i), dated 2014-09-29. The divisor-sum notation is defined in Conjecture 4.7 on page 16.",
+        "prior_credit": "Zhi-Wei Sun posed this conjecture on 2014-09-29 and provided the example recorded in Remark 4.10, first displayed example, with initial integer 1024."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$, there is a positive integer $n$ such that $(m+n)\\mid\\bigl(\\sigma(m)^2+\\sigma(n)^2\\bigr)$.",
+          "title": "Sun’s Conjecture 4.10(i) on divisibility of a sum of squared divisor sums",
+          "value": "The proposition asks whether every positive integer has a positive partner such that their sum divides the sum of their squared divisor sums."
+        },
+        "zh": {
+          "statement": "对任意正整数 $m$，存在正整数 $n$ 使得 $(m+n)\\mid\\bigl(\\sigma(m)^2+\\sigma(n)^2\\bigr)$。",
+          "title": "孙智伟猜想 4.10(i)：两个约数和的平方之和的整除性",
+          "value": "这个命题询问每个正整数是否都有一个正整数与之配对，使二者之和整除各自约数和的平方之和。"
+        }
+      }
+    }
+  }
 }
