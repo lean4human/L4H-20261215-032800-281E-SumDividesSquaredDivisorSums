@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $m$",
+      "id": "positive-input",
+      "lean_fragment": "∀ m : ℕ, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a positive integer $n$",
+      "id": "positive-witness",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, let $\\sigma(k)=\\sum_{d\\mid k,\\ d>0} d$ be the sum of its positive divisors.",
+      "id": "divisor-sum",
+      "lean_fragment": "let sigma (k : ℕ) : ℕ := (Nat.divisors k).sum id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma(m)^2+\\sigma(n)^2",
+      "id": "individual-squares",
+      "lean_fragment": "sigma m ^ 2 + sigma n ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(m+n)",
+      "id": "sum-as-divisor",
+      "lean_fragment": "(m + n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(m+n)\\mid\\bigl(\\sigma(m)^2+\\sigma(n)^2\\bigr)$",
+      "id": "divisibility",
+      "lean_fragment": "(m + n) ∣ (sigma m ^ 2 + sigma n ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dff9f60f10e6a8d8841069475239c7ffcb0da5e4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition requires a positive integer as a witness for each given positive integer. For each of the two integers, it adds all of that integer's positive divisors, counting each once, and squares the resulting sum. The sum of the two squares must be a multiple of the sum of the two integers.",
+      "credit": "Zhi-Wei Sun gives 29 September 2014 as the date of the first part of Conjecture 4.10. The first example in Remark 4.10 uses one thousand twenty-four and two million ninety-eight thousand one hundred seventy-seven. The remark cites OEIS entry A248036 for related data.",
+      "motivation": "Sun asks whether every positive integer can be paired with a positive integer so that the sum of the pair divides the sum of the squares of their respective divisor sums.",
+      "statement": "For every positive integer $m$, there is a positive integer $n$ such that $(m+n)\\mid\\bigl(\\sigma(m)^2+\\sigma(n)^2\\bigr)$.",
+      "title": "Sun’s Conjecture 4.10(i) on divisibility of a sum of squared divisor sums"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题要求对每个给定的正整数都存在一个正整数作为见证。对这两个数分别求正约数之和，每个正约数只计一次，再把各自所得的和平方。两个平方相加所得的总和必须是这两个正整数之和的倍数。",
+      "credit": "孙智伟为猜想 4.10 的第一问署期 2014 年 9 月 29 日。备注 4.10 的第一个算例用到一千零二十四和二百零九万八千一百七十七。这条备注还引用了 OEIS 条目 A248036 作为相关数据。",
+      "motivation": "孙智伟问，任取一个正整数，是否总能找到一个正整数与之配对，使两数之和整除它们各自约数和的平方之和。",
+      "statement": "对任意正整数 $m$，存在正整数 $n$ 使得 $(m+n)\\mid\\bigl(\\sigma(m)^2+\\sigma(n)^2\\bigr)$。",
+      "title": "孙智伟猜想 4.10(i)：两个约数和的平方之和的整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032800-281E-SumDividesSquaredDivisorSums",
+  "review_scope": {
+    "boundary_cases": "m=0 时全称蕴涵的前件为假，n=0 时存在量词内的正性合取为假。最小合法参数 m=1 允许 n=1。Mathlib 约定 Nat.divisors 0=∅，而结论中的两次约数和只对正输入施加约束。",
+    "correspondence": {
+      "conclusion": "每个正整数 m 都有正整数 n 使 σ(m)²+σ(n)² 是 m+n 的倍数。固定 m 以后才选取见证 n。",
+      "correspondence": "README 第 5 行的全称量词、存在量词与整除方向对应 Target 第 5 行。README 第 13 行的正约数和对应 Target 第 4 行。管理登记的中英题面和假设保留同样的绑定顺序、正性和算式。",
+      "definitions": "第 16 页的猜想 4.7 写明 “where σ(k) refers to the sum of all positive divisors of k”。冻结目标用 (Nat.divisors k).sum id 把每个正约数恰加一次。先分别求 σ(m) 与 σ(n)，再对两个和各取二次幂，最后相加。https://arxiv.org/pdf/1309.1679v9#page=16",
+      "hypotheses": "输入 m 和见证 n 均严格大于零。对于给定 m，每个正整数 n 都可接受整除条件的检验。n 可等于 m，范围没有大小次序、上界、互素性或最小性要求。",
+      "reviewer": "site-review-WCpivEitH-x3I_5fJIT8Gox67qZSOKs98XIF_OlHi4E",
+      "scope": "登记范围为 4.10(i) 的完整命题。4.10(ii) 另署 2014-09-30，重新量化 m 和 n，使用 σ(m²)+σ(n²)。备注 4.10 的第一个算例对应 (i)，第二个算例对应 (ii)。4.7 提供 σ 的记号定义，4.7 的整除猜想本身有自己的题号。https://arxiv.org/pdf/1309.1679v9#page=16 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "source_statement": "孙智伟在固定 arXiv:1309.1679v9 第 4 节的印刷及 PDF 第 17 页提出猜想 4.10(i)，署期 2014-09-29。恢复数学排版后，原句为 “For any m ∈ ℤ⁺, we have (m + n) | (σ(m)² + σ(n)²) for some n ∈ ℤ⁺.” https://arxiv.org/pdf/1309.1679v9#page=17"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 Nat.divisors、Finset.sum 与 id，以及 ℕ 的顺序、加法、幂和整除。4.7 提供纸面记号。4.10(i) 的命题式只使用该定义及基本算术。",
+    "domains": "纸面上的 ℤ⁺ 对应 Lean 中满足 0 < m 或 0 < n 的 ℕ。约数、约数和、平方、加法以及作为整除见证的倍数系数均可取自然数。因为 m+n≥2 且 σ(m)²+σ(n)²≥2，纸面的整数整除若成立，其倍数系数必为正整数。",
+    "nonvacuity": "取 m=n=1 时两项约数和各为 1，给出 2∣2。对 m=3、n=2，得到 5∣25，显示见证可以小于 m。备注中的 m=1024、n=2098177 给出另一个正例。对 m=1、n=2，3 不整除 10，说明正性本身还不足以让任意候选见证通过。",
+    "preparer": "site-publication-dff9f60f10e6a8d8841069475239c7ffcb0da5e4",
+    "reviewer": "site-review-WCpivEitH-x3I_5fJIT8Gox67qZSOKs98XIF_OlHi4E",
+    "source_sha256": "4389fb93423587d452dee9c8954d6060a3575365aa370ed1a51aea1873972b58",
+    "target_digest": "0377c4823af2c9ce45acb490550634d39e300cb3b230171eb7235a331497d45a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Section 4, page 17, Conjecture 4.10(i), dated 2014-09-29. The divisor-sum notation is defined in Conjecture 4.7 on page 16.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed this conjecture on 2014-09-29 and provided the example recorded in Remark 4.10, first displayed example, with initial integer 1024.",
+    "revision": "dff9f60f10e6a8d8841069475239c7ffcb0da5e4",
+    "sha256": "4389fb93423587d452dee9c8954d6060a3575365aa370ed1a51aea1873972b58"
+  },
+  "source_digest": "4389fb93423587d452dee9c8954d6060a3575365aa370ed1a51aea1873972b58",
+  "sources": {
+    "README.md": {
+      "sha256": "4389fb93423587d452dee9c8954d6060a3575365aa370ed1a51aea1873972b58"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let sigma (k : ℕ) : ℕ := (Nat.divisors k).sum id\n  ∀ m : ℕ, 0 < m → ∃ n : ℕ, 0 < n ∧ (m + n) ∣ (sigma m ^ 2 + sigma n ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "0377c4823af2c9ce45acb490550634d39e300cb3b230171eb7235a331497d45a"
+  },
+  "target_id": "proposition"
+}

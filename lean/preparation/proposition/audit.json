@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 时 0 < m 为假，故蕴涵为真而不产生见证义务。m=1 是最小适用值。",
+      "clause": "positive-input",
+      "conclusion": "每个 m≥1 都触发寻找正整数见证 n 的义务。任取纸面 m≥1，代入全称式并供给正性证明即可得到该 m 的存在断言。",
+      "definitions": "正整数可唯一表示为一个严格大于零的自然数。自然数值的映射保留顺序与加法。",
+      "dependencies": "这一绑定使用 ℕ、自然数严格序和逻辑蕴涵。",
+      "hypotheses": "关于外层参数，原句和冻结题面只要求 m>0。固定版 4.9 中关于见证大小的限定属于相邻的独立猜想。",
+      "nonvacuity": "对 m=1 取 n=1，因 1 的正约数只有 1，故 (1+1)∣(1²+1²)，外层量词确有非空实例。",
+      "quantifiers": "Lean 先对所有 m∈ℕ 全称量化，再用严格不等式 0 < m 限定存在结论的适用范围，恰覆盖论文的每个 m∈ℤ⁺。",
+      "scope_and_credit": "README 第 5 行开头和 Target 第 5 行的全称部分保留了孙智伟 4.10(i) 的输入范围。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 因正性合取失败而排除，例如 m=1、n=0 时按 Mathlib 的零值约定整除式单独成立。n=1 是最小允许见证。",
+      "clause": "positive-witness",
+      "conclusion": "对于每个允许的 m，结论要求实际存在至少一个同时满足 n>0 与整除式的 n。",
+      "definitions": "Lean 用 n : ℕ 和合取的首项 0 < n 表示论文中的 n∈ℤ⁺。",
+      "dependencies": "此处依赖自然数严格序、存在量词和逻辑合取。合取保留 n>0 与整除判断的共同作用域。",
+      "hypotheses": "给定 m>0 时见证须为正，并接受整除条件的检验。n=m、n<m 和 n>m 都在允许检验的范围内。",
+      "nonvacuity": "m=1、n=1 给出相等见证。m=3、n=2 给出较小见证，因为 5∣(4²+3²)=25。备注第一例给出比 m 大的见证。",
+      "quantifiers": "存在量词位于对 m 的全称量词及正性前提之后，因此每个给定的 m 可以选取自己的 n。随后的正性和整除条件由同一个 n 同时满足。",
+      "scope_and_credit": "README 第 5 行的 “there is a positive integer” 与 Target 第 5 行的存在量词和正性合取对应。孙智伟在 (ii) 重新引入自己的见证。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时约数集合为 {1}，和为 1。k=0 时 Mathlib 取空集，该调用只可能出现在正性条件不成立的情形。",
+      "clause": "divisor-sum",
+      "conclusion": "所得自然数值正好是 Σ_{d∣k,d>0} d，其中包括 1 与 k，并以集合成员身份对每个不同的 d 计一次。",
+      "definitions": "Nat.divisors k 是 [1,k] 内满足 d∣k 的自然数的有限集合。Finset.sum id 把每个元素 d 本身加一次，因此同纸面定义逐项相同。",
+      "dependencies": "静态对照 Mathlib 的 Mathlib/NumberTheory/Divisors.lean 中的 Nat.divisors 和 Nat.mem_divisors。求和使用 Finset.sum 和恒等函数 id。",
+      "hypotheses": "对调用点 k=m 或 k=n，已有 k>0。若正整数 d 整除 k，则 k=dq 且 q≥1，故 d≤k，有限区间足以包含纸面的所有正约数。",
+      "nonvacuity": "任意 k>0 都有因子 1，因而参与求和的集合非空。对 k=4，有限集合 {1,2,4} 给出 σ(4)=7。",
+      "quantifiers": "局部函数对所有 k∈ℕ 定义，在有效结论中只对当前正整数 m、n 求值。这两个输入使用同一个 σ 定义。",
+      "scope_and_credit": "README 第 13 行和 Target 第 4 行采用孙智伟在 4.7 写下的记号定义。4.7 自身的整除命题并非该函数的前提。https://arxiv.org/pdf/1309.1679v9#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使 m=n，两项也各自保留。m=n=1 时总和是 1²+1²=2，两个约数和先加再平方则会得到 4。",
+      "clause": "individual-squares",
+      "conclusion": "整除关系右侧是两个约数和的平方之和。举例而言，k=2 时 σ(2)=3，平方得到 9，而 σ(2²)=7，且正约数平方之和为 1²+2²=5，三者数值有别。",
+      "definitions": "Lean 的函数应用先得到 sigma m 和 sigma n，再各自取自然数二次幂。最后的加法形成 σ(m)²+σ(n)²。",
+      "dependencies": "使用局部定义 sigma、自然数的幂、加法和指数常量 2。",
+      "hypotheses": "m,n>0 使两个约数和都至少为 1。自然数中的平方与加法保留相应正整数表达式的数值。",
+      "nonvacuity": "备注第一例计算 2047²+2103300²，得到 4423875080209。另在 m=4、n=7 时，此条算式给 113，说明备注第二例中的 88 属于另一算式。",
+      "quantifiers": "每次在同一个 m 与候选 n 上求两个约数和，然后计算二者各自的平方之和，平方运算无需另选参数。",
+      "scope_and_credit": "README 第 5 行和 Target 第 5 行保留了孙智伟 4.10(i) 的幂位置。备注第一例也在 σ 的右括号外写出上标 2，(ii) 则在 σ 的括号内写平方。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小输入对 (1,1) 给出最小除数 2，因而合法输入下的除数既达不到 0 也达不到 1。",
+      "clause": "sum-as-divisor",
+      "conclusion": "整除符号左侧正是 m+n。该值保留纸面上两个输入的和，与右侧的约数和计算相互独立。",
+      "definitions": "m + n 是两个自然数输入的普通加法，在正整数中对应同一和。",
+      "dependencies": "加法使用 ℕ 的加法实例，除数下界由两处严格正性推出。",
+      "hypotheses": "m>0 与 n>0 蕴含 m+n≥2，因此除数为正。",
+      "nonvacuity": "备注第一例的除数是 1024+2098177=2099201，以此整除算例的平方和。这个实例直接使用两输入相加。",
+      "quantifiers": "对每个给定 m 和其候选见证 n，除数由这一对输入的和唯一确定。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行均在整除符号左侧保留原猜想的 m+n。备注的同余写法也用这一和作模数。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n=1 时商为 1，原文允许这个极小实例。m=1、n=2 时 D=3、S=10，余数为 1，正性合格的候选仍会被整除判断筛除。",
+      "clause": "divisibility",
+      "conclusion": "Lean 与纸面在同一对 m、n 上给出等价的整除判断，方向均为 m+n 整除平方和。在备注第一例中商为 2107409>1，所以反向整除不成立。",
+      "definitions": "自然数中的 D∣S 表示 S=Dq 对某个 q∈ℕ 成立。纸面的整数整除给出同一等式，而 D>0 且 S>0 迫使整数 q>0。",
+      "dependencies": "此条使用自然数整除及其乘法见证，并用两边的正性连接自然数和整数整除。",
+      "hypotheses": "m、n 的正性先保证约数和及除数的正性。于是整数整除可以用自然数商见证，自然数商也可直接作整数商。",
+      "nonvacuity": "备注第一例可直接给出 q=2107409，因为 2099201×2107409=4423875080209。m=n=1 则提供 q=1 的正整数实例。",
+      "quantifiers": "对每个正 m，存在一个正 n，使 D=m+n 整除 S=σ(m)²+σ(n)²。整除可再展开为对此输入对存在乘数 q，使 S=Dq。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行的整个整除式对应孙智伟 4.10(i)。备注 4.10 的首例验证一个输入对。登记单独引用这个算例，并将论文所列 A248036 引为相关数据。https://arxiv.org/pdf/1309.1679v9#page=17 https://arxiv.org/pdf/1309.1679v9#page=18",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35622980b9e41018cd4e6f74f76e065d9b85144b4e4e5355db46996edf98569a",
+  "repository": "lean4human/L4H-20261215-032800-281E-SumDividesSquaredDivisorSums",
+  "reviewer_operation": "site-review-WCpivEitH-x3I_5fJIT8Gox67qZSOKs98XIF_OlHi4E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与固定目录的 identity.json 及实现回执一致。直接读取 PDF 首页、第 16–18 页，并与同目录 paper.txt 对照。首页列出 Zhi-Wei Sun、论文题名、Nanjing Univ. J. Math. Biquarterly 36 (2019), no. 2, 134–155，以及 arXiv:1309.1679v9 的日期 2 Mar 2020。第 16 页 4.7 定义 σ 为所有正约数之和。第 17 页 (i) 标明 2014-09-29 并完整陈述 ∀m∈ℤ⁺ ∃n∈ℤ⁺, (m+n)∣(σ(m)²+σ(n)²)。换到 (ii) 时原文重写对 m 的全称和对 n 的存在量词，另署 2014-09-30 并把平方移入 σ 的参数，因而两小问各自闭合。4.9 的见证上界与例外以及 4.11 的分拆函数属于各自的题号。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=16 https://arxiv.org/pdf/1309.1679v9#page=17\n\n实际发布文件 sun-4.10-4.10-i.publication.json/request.json 的 SHA-256 为 04bbda3056ae5d3ace0becc6a80e3fb809dab2fb3b5cf0d1918916d7d58db9a0，与同目录 request.sha256 一致。其内容与实现回执所指候选请求相比只增加 agentDisclosure。实际发布回执的 HTTP 状态为 200，其中的 content、永久题号、内部记录与两个修订号均与冻结 admin-current.json 相同。registered-context.json 的 body 也与管理快照相同。永久题号为 L4H-20261215-032800-281E-SumDividesSquaredDivisorSums，内部记录为 6b20b3c06b60a4682e2f281e，登记与发布修订号均为 1。coordinates.json 与 review-context.json 相同，review-entry.original.json 的共同坐标也一致，来源状态为 awaiting_review。冻结 README 第 1 行的标题正文及第 5、9、13 行与登记英文题名、题面、来源、假设逐字一致。登记的 leanStatement 解码后的 UTF-8 字节与冻结 Target.lean 一致，包括末尾换行。重算的 SHA-256 为 0377c4823af2c9ce45acb490550634d39e300cb3b230171eb7235a331497d45a，与目标坐标和实现回执一致。中英题面都先对任意正整数 m 量化，再为该 m 选一个正整数 n，并保留完全相同的公式。两种语言的假设都将 σ(k) 定义为每个正整数 k 的所有正约数之和。\n\n对 k>0，本地 Mathlib 的 Nat.divisors k 枚举区间 [1,k] 内整除 k 的自然数。纸面的每个正约数 d 都满足 k=dq，且 k>0 蕴含 q≥1，从而 d≤k，因此这两个约数集合逐项相同。Finset.sum id 恰好把这些 d 各加一次。将纸面正整数 m、n 对应到自然数，两个正性条件都成立，且每一项算术表达式的值相同。反过来，取任意纸面正整数 m，Lean 蕴涵的前件成立，于是它的存在结论提供一个正整数 n。设 D=m+n，S=σ(m)²+σ(n)²。这里 D≥2 且 S≥2，因此纸面 D∣S 的整数商必为正，可作为自然数整除的乘数。自然数整除的乘数同样给出整数整除。零输入由前件排除，零见证由合取排除。备注第一例经枚举约数得到 σ(1024)=2047、σ(2098177)=2103300，因此 4423875080209=2099201×2107409，而 2099201=1024+2098177。备注第二例在 (4,7) 上给出 σ(16)+σ(49)=31+57=88，能被 11 整除。在同一对输入上，(i) 的算式为 7²+8²=113，除以 11 余 3，具体表明两问的见证检验有别。https://arxiv.org/pdf/1309.1679v9#page=16 https://arxiv.org/pdf/1309.1679v9#page=17\n\n已保存的主引文标为 original-conjecture，其中中英定位均给出第 4 节第 17 页、4.10(i)、提出日期和第 16 页 4.7 的记号定义。origin 将提出者记为 Zhi-Wei Sun，提出年份为 2014，所引 arXiv 版本年份为 2020，刊载年份 2019 则出现在两种语言的书目中。书目将 DOI 10.48550/arXiv.1309.1679 标给该 arXiv 记录。第二条引文的中英定位都指向备注 4.10 的首个算例及其起始整数 1024。第三条引文将 A248036 标为相关数据，编号可在第 17 页的备注和第 18 页参考文献 [10] 核到。后两条引文保留背景条目身份。priorCredit 将猜想与首例归于孙智伟。该命题研究正整数的约数和与整除，支持 number-theory。出处与陈述形式支持 research-paper 和 conjecture，登记为 open-question 与固定版给出的猜想及单个算例相符。OEIS 核对范围为论文内的引用。审核依据为固定文件、保存的登记记录与静态算术。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=16 https://arxiv.org/pdf/1309.1679v9#page=17 https://arxiv.org/pdf/1309.1679v9#page=18",
+  "source_digest": "4389fb93423587d452dee9c8954d6060a3575365aa370ed1a51aea1873972b58",
+  "target_id": "proposition"
+}
